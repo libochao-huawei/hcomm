@@ -510,7 +510,7 @@ HcclResult CpuTaskPipe::ExecuteChannelNotifyRecord(const DpuChannelNotifyRecordI
     return HCCL_SUCCESS;
 }
 
-HcclResult CpuTaskPipe::ExecuteChannelWriteNbi(const DpuChannelWriteInfo& info)
+HcclResult CpuTaskPipe::ExecuteChannelWriteNbi(const DpuChannelWriteInfo& info) const
 {
     const int32_t ret = HcommWriteNbiOnThread(
         0, info.channelHandle, ReinterpretAs<void*>(info.dstAddr), ReinterpretAs<const void*>(info.srcAddr), info.len);
